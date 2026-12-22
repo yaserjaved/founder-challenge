@@ -1,5 +1,7 @@
 # The Founder Challenge
 
+Live: [archetype-trail.lovable.app](https://archetype-trail.lovable.app)
+
 ![Landing, consent and first survey screen](docs/screens.png)
 
 The web app behind my M.Sc. Entrepreneurship thesis (Universiteit van Amsterdam and Vrije Universiteit Amsterdam). It is an online experiment asking one question: does an AI-written market analysis change how founders judge a new venture?
