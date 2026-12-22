@@ -1,0 +1,1 @@
+ALTER TABLE public.participants ADD COLUMN ht_1 integer, ADD COLUMN ht_2 integer;

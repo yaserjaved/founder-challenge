@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Would you launch it? , Runloop edition. Cream + forest green. */
+
+@layer base {
+  :root {
+    /* Brand */
+    --background: 36 24% 95%;        /* #F5F2EE warm cream */
+    --surface: 0 0% 100%;
+    --foreground: 0 0% 10%;          /* #1A1A1A */
+    --body: 0 0% 29%;                /* #4A4A4A */
+    --muted-foreground: 0 0% 42%;    /* #6B6B6B */
+    --line: 36 12% 87%;              /* #E0DDD8 */
+    --line-soft: 36 12% 80%;         /* #D0CCC7 */
+    --panel: 36 16% 92%;             /* #F0EDE8 */
+
+    /* Forest greens */
+    --primary: 159 34% 26%;          /* #2D5A4A */
+    --primary-light: 159 25% 39%;    /* #4A7C6A */
+    --primary-foreground: 0 0% 100%;
+    --accent-soft: 144 21% 92%;      /* #E8F0EC */
+    --accent-border: 156 16% 82%;    /* #CBD8D2 */
+
+    --error: 6 65% 46%;              /* #C0392B */
+
+    /* shadcn aliases */
+    --card: var(--surface);
+    --card-foreground: var(--foreground);
+    --popover: var(--surface);
+    --popover-foreground: var(--foreground);
+    --secondary: var(--accent-soft);
+    --secondary-foreground: var(--foreground);
+    --muted: var(--panel);
+    --muted-foreground: 0 0% 42%;
+    --accent: var(--accent-soft);
+    --accent-foreground: var(--primary);
+    --destructive: var(--error);
+    --destructive-foreground: 0 0% 100%;
+    --border: var(--line);
+    --input: var(--line);
+    --ring: var(--primary);
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html, body, #root { min-height: 100%; }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    color: hsl(var(--body));
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Playfair Display', ui-serif, Georgia, serif;
+    color: hsl(var(--foreground));
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: 'Playfair Display', ui-serif, Georgia, serif; }
+  .text-body { color: hsl(var(--body)); }
+  .text-caption { color: hsl(var(--muted-foreground)); }
+  .bg-panel { background-color: hsl(var(--panel)); }
+  .bg-accent-soft { background-color: hsl(var(--accent-soft)); }
+  .border-line { border-color: hsl(var(--line)); }
+  .border-line-soft { border-color: hsl(var(--line-soft)); }
+  .text-primary { color: hsl(var(--primary)); }
+  .text-error { color: hsl(var(--error)); }
+  .border-error { border-color: hsl(var(--error)); }
+
+  .card-soft {
+    background: hsl(var(--surface));
+    border: 1px solid hsl(var(--line));
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+
+  .btn-primary {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    border-radius: 9999px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background 180ms ease;
+  }
+  .btn-primary:hover:not(:disabled) { background: hsl(var(--primary-light)); }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .btn-secondary {
+    background: hsl(var(--surface));
+    color: hsl(var(--foreground));
+    border: 1px solid hsl(var(--line-soft));
+    border-radius: 9999px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background 180ms ease, border-color 180ms ease;
+  }
+  .btn-secondary:hover:not(:disabled) { background: hsl(var(--panel)); border-color: hsl(var(--foreground) / 0.2); }
+  .btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .fade-in { animation: fade-in 200ms ease both; }
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .landing-hero-bg {
+    background:
+      radial-gradient(ellipse at 30% 40%, hsl(var(--primary) / 0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 70% 80%, hsl(var(--primary) / 0.04) 0%, transparent 60%);
+    background-size: 200% 200%;
+    animation: bgshift 15s ease-in-out infinite alternate;
+  }
+  @keyframes bgshift {
+    0% { background-position: 0% 0%, 100% 100%; }
+    100% { background-position: 100% 100%, 0% 0%; }
+  }
+
+  .landing-badge { transition: box-shadow 250ms ease, transform 250ms ease; }
+  .landing-badge:hover { box-shadow: 0 0 0 4px hsl(var(--primary) / 0.15); transform: translateY(-1px); }
+
+  .arch-rise { animation: arch-rise 0.4s ease-out both; }
+  @keyframes arch-rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .dot-active-pulse { animation: dot-pulse 1.8s ease-in-out infinite; }
+  @keyframes dot-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 hsl(var(--primary) / 0.4); }
+    50% { box-shadow: 0 0 0 6px hsl(var(--primary) / 0); }
+  }
+}
