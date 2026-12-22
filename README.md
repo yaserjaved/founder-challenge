@@ -1,6 +1,6 @@
 # The Founder Challenge
 
-Live: [archetype-trail.lovable.app](https://archetype-trail.lovable.app)
+Live: [founderchallenge.quest](https://founderchallenge.quest)
 
 ![Landing, consent and first survey screen](docs/screens.png)
 
